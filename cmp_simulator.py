@@ -158,7 +158,10 @@ q = U * h / 2.0 - (h**3 / (12.0 * eta_eff)) * dpdx
 q_mean = np.mean(q)
 
 # Hydrodynamic lift force per unit width
-W = np.trapz(p, x)
+try:
+    W = np.trapezoid(p, x)
+except AttributeError:
+    W = np.trapz(p, x)
 
 # Preston material removal rate
 MRR = preston_k * p * U
